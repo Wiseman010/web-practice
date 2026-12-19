@@ -1,22 +1,68 @@
 {
-  "name": "facebook-video-downloader",
-  "version": "1.0.0",
-  "description": "A simple web application to download videos from Facebook.",
-  "main": "src/js/main.js",
-  "scripts": {
-    "start": "live-server src",
-    "build": "echo 'Build step can be added here'"
+  "name": "all-previewer",
+  "displayName": "All Previewer",
+  "description": "This extension is a test extension that helps me view in mobileview",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.146.0"
   },
-  "keywords": [
-    "facebook",
-    "video",
-    "downloader",
-    "web"
+  "categories": [
+    "Other"
   ],
-  "author": "Your Name",
-  "license": "MIT",
-  "dependencies": {},
+  "activationEvents": [],
+  "main": "./extension.js",
+  "contributes": {
+  "commands": [
+    {
+      "command": "all-previewer.open",
+      "title": "All Previewer: Open Device Preview",
+      "icon": "$(device-mobile)"
+    }
+  ],
+  "menus": {
+    "editor/title": [
+      {
+        "command": "all-previewer.open",
+        "when": "editorIsOpen",
+        "group": "navigation"
+      }
+    ],
+    "editor/context": [
+      {
+        "command": "all-previewer.open",
+        "group": "navigation"
+      }
+    ],
+    "explorer/context": [
+      {
+        "command": "all-previewer.open",
+        "group": "navigation"
+      }
+    ]
+  },
+  "keybindings": [
+    {
+      "command": "all-previewer.open",
+      "key": "ctrl+alt+p",
+      "mac": "cmd+alt+p"
+    }
+  ]
+},
+  "scripts": {
+    "lint": "eslint .",
+    "pretest": "npm run lint",
+    "test": "vscode-test"
+  },
   "devDependencies": {
-    "live-server": "^1.2.1"
+    "@types/vscode": "^1.146.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "eslint": "^10.5.0",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
   }
 }
